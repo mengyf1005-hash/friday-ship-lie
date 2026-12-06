@@ -31,6 +31,13 @@ directory: `$MAKEFUN_OUTPUT_DIR` when that variable is set, or `/output`
 otherwise. There is no network access, no randomness and no input, so
 running it any number of times always produces the same file.
 
+Before writing anything, the program runs a fail-fast guard against the
+competition gate: it refuses to run — printing an error and exiting
+without writing a file — if the line is empty, longer than 140
+characters, or contains a newline character. That way a line that broke
+the one-line, at-most-140-characters rule could never be shipped by
+accident; the current 123-character line passes the guard cleanly.
+
 ## How to run it
 
 ```sh
